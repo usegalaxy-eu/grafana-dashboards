@@ -10,10 +10,10 @@
     "url": "/d/l2U_DcASz/traefik",
     "expires": "0001-01-01T00:00:00Z",
     "created": "2024-03-06T10:30:05+01:00",
-    "updated": "2026-06-24T12:30:48+02:00",
+    "updated": "2026-12-07T09:19:21+01:00",
     "updatedBy": "mira-miracoli",
     "createdBy": "mira-miracoli",
-    "version": 33,
+    "version": 35,
     "hasAcl": false,
     "isFolder": false,
     "apiVersion": "v0alpha1",
@@ -58,7 +58,7 @@
     "fiscalYearStartMonth": 0,
     "graphTooltip": 0,
     "id": 49,
-    "links": [],
+    "liveNow": false,
     "panels": [
       {
         "datasource": {
@@ -95,6 +95,7 @@
                 "type": "linear"
               },
               "showPoints": "auto",
+              "showValues": false,
               "spanNulls": false,
               "stacking": {
                 "group": "A",
@@ -104,13 +105,12 @@
                 "mode": "off"
               }
             },
-            "mappings": [],
             "thresholds": {
               "mode": "absolute",
               "steps": [
                 {
                   "color": "green",
-                  "value": null
+                  "value": 0
                 },
                 {
                   "color": "red",
@@ -118,8 +118,7 @@
                 }
               ]
             }
-          },
-          "overrides": []
+          }
         },
         "gridPos": {
           "h": 8,
@@ -129,20 +128,31 @@
         },
         "id": 13,
         "options": {
+          "annotations": {
+            "clustering": -1,
+            "multiLane": false
+          },
           "legend": {
             "calcs": [],
             "displayMode": "list",
+            "enableFacetedFilter": false,
+            "overflow": "ellipsis",
             "placement": "bottom",
             "showLegend": true
           },
           "tooltip": {
+            "hideZeros": false,
             "mode": "single",
             "sort": "none"
           }
         },
-        "pluginVersion": "11.4.0",
+        "pluginVersion": "13.1.1",
         "targets": [
           {
+            "datasource": {
+              "type": "influxdb",
+              "uid": "P9B81C0353945995B"
+            },
             "groupBy": [
               {
                 "params": [
@@ -225,6 +235,7 @@
                 "type": "log"
               },
               "showPoints": "auto",
+              "showValues": false,
               "spanNulls": false,
               "stacking": {
                 "group": "A",
@@ -234,13 +245,12 @@
                 "mode": "off"
               }
             },
-            "mappings": [],
             "thresholds": {
               "mode": "absolute",
               "steps": [
                 {
                   "color": "green",
-                  "value": null
+                  "value": 0
                 },
                 {
                   "color": "red",
@@ -248,8 +258,7 @@
                 }
               ]
             }
-          },
-          "overrides": []
+          }
         },
         "gridPos": {
           "h": 8,
@@ -259,20 +268,31 @@
         },
         "id": 12,
         "options": {
+          "annotations": {
+            "clustering": -1,
+            "multiLane": false
+          },
           "legend": {
             "calcs": [],
             "displayMode": "list",
+            "enableFacetedFilter": false,
+            "overflow": "ellipsis",
             "placement": "bottom",
             "showLegend": true
           },
           "tooltip": {
+            "hideZeros": false,
             "mode": "single",
             "sort": "none"
           }
         },
-        "pluginVersion": "11.4.0",
+        "pluginVersion": "13.1.1",
         "targets": [
           {
+            "datasource": {
+              "type": "influxdb",
+              "uid": "P9B81C0353945995B"
+            },
             "groupBy": [
               {
                 "params": [
@@ -316,7 +336,6 @@
           "type": "influxdb",
           "uid": "P9B81C0353945995B"
         },
-        "description": "",
         "fieldConfig": {
           "defaults": {
             "color": {
@@ -340,13 +359,14 @@
               },
               "insertNulls": false,
               "lineInterpolation": "linear",
-              "lineWidth": 3,
+              "lineWidth": 1,
               "pointSize": 5,
               "scaleDistribution": {
                 "log": 2,
                 "type": "log"
               },
               "showPoints": "auto",
+              "showValues": false,
               "spanNulls": false,
               "stacking": {
                 "group": "A",
@@ -356,13 +376,12 @@
                 "mode": "off"
               }
             },
-            "mappings": [],
             "thresholds": {
               "mode": "absolute",
               "steps": [
                 {
                   "color": "green",
-                  "value": null
+                  "value": 0
                 },
                 {
                   "color": "red",
@@ -371,8 +390,7 @@
               ]
             },
             "unit": "reqps"
-          },
-          "overrides": []
+          }
         },
         "gridPos": {
           "h": 12,
@@ -382,23 +400,30 @@
         },
         "id": 11,
         "options": {
+          "annotations": {
+            "clustering": -1,
+            "multiLane": false
+          },
           "legend": {
             "calcs": [
               "mean",
               "max"
             ],
             "displayMode": "table",
+            "enableFacetedFilter": false,
+            "overflow": "ellipsis",
             "placement": "bottom",
             "showLegend": true,
             "sortBy": "Max",
             "sortDesc": true
           },
           "tooltip": {
+            "hideZeros": false,
             "mode": "multi",
             "sort": "desc"
           }
         },
-        "pluginVersion": "11.4.0",
+        "pluginVersion": "13.1.1",
         "targets": [
           {
             "datasource": {
@@ -419,12 +444,11 @@
                 "type": "tag"
               }
             ],
-            "hide": false,
             "measurement": "traefik",
             "orderByTime": "ASC",
             "policy": "default",
-            "query": "SELECT mean(\"traefik_entrypoint_requests_total\") FROM \"traefik\" WHERE (\"entrypoint\"::tag = 'amqps') AND $timeFilter GROUP BY time($__interval) fill(null)",
-            "rawQuery": false,
+            "query": "SELECT non_negative_derivative(mean(\"traefik_service_requests_total\"), 1s)\nFROM \"traefik\"\nWHERE $timeFilter\nGROUP BY time($__interval), \"service\" fill(null)",
+            "rawQuery": true,
             "refId": "A",
             "resultFormat": "time_series",
             "select": [
@@ -482,6 +506,7 @@
                 "type": "log"
               },
               "showPoints": "auto",
+              "showValues": false,
               "spanNulls": false,
               "stacking": {
                 "group": "A",
@@ -491,13 +516,12 @@
                 "mode": "off"
               }
             },
-            "mappings": [],
             "thresholds": {
               "mode": "absolute",
               "steps": [
                 {
                   "color": "green",
-                  "value": null
+                  "value": 0
                 },
                 {
                   "color": "red",
@@ -506,8 +530,7 @@
               ]
             },
             "unit": "req/s"
-          },
-          "overrides": []
+          }
         },
         "gridPos": {
           "h": 8,
@@ -517,18 +540,25 @@
         },
         "id": 9,
         "options": {
+          "annotations": {
+            "clustering": -1,
+            "multiLane": false
+          },
           "legend": {
             "calcs": [],
             "displayMode": "list",
+            "enableFacetedFilter": false,
+            "overflow": "ellipsis",
             "placement": "bottom",
             "showLegend": true
           },
           "tooltip": {
+            "hideZeros": false,
             "mode": "single",
             "sort": "none"
           }
         },
-        "pluginVersion": "11.4.0",
+        "pluginVersion": "13.1.1",
         "targets": [
           {
             "alias": "[[tag_service]]",
@@ -582,7 +612,6 @@
           "type": "influxdb",
           "uid": "P9B81C0353945995B"
         },
-        "description": "",
         "fieldConfig": {
           "defaults": {
             "color": {
@@ -612,6 +641,7 @@
                 "type": "linear"
               },
               "showPoints": "auto",
+              "showValues": false,
               "spanNulls": false,
               "stacking": {
                 "group": "A",
@@ -621,13 +651,12 @@
                 "mode": "off"
               }
             },
-            "mappings": [],
             "thresholds": {
               "mode": "absolute",
               "steps": [
                 {
                   "color": "green",
-                  "value": null
+                  "value": 0
                 },
                 {
                   "color": "red",
@@ -636,8 +665,7 @@
               ]
             },
             "unit": "reqps"
-          },
-          "overrides": []
+          }
         },
         "gridPos": {
           "h": 8,
@@ -647,23 +675,30 @@
         },
         "id": 10,
         "options": {
+          "annotations": {
+            "clustering": -1,
+            "multiLane": false
+          },
           "legend": {
             "calcs": [
               "mean",
               "max"
             ],
             "displayMode": "table",
+            "enableFacetedFilter": false,
+            "overflow": "ellipsis",
             "placement": "bottom",
             "showLegend": true,
             "sortBy": "Max",
             "sortDesc": true
           },
           "tooltip": {
+            "hideZeros": false,
             "mode": "multi",
             "sort": "desc"
           }
         },
-        "pluginVersion": "11.4.0",
+        "pluginVersion": "13.1.1",
         "targets": [
           {
             "datasource": {
@@ -686,7 +721,6 @@
                 "type": "fill"
               }
             ],
-            "hide": false,
             "legendFormat": "{{entrypoint}}",
             "measurement": "traefik",
             "orderByTime": "ASC",
@@ -731,7 +765,6 @@
                 "type": "fill"
               }
             ],
-            "hide": false,
             "measurement": "traefik",
             "orderByTime": "ASC",
             "policy": "default",
@@ -793,6 +826,7 @@
                 "type": "linear"
               },
               "showPoints": "auto",
+              "showValues": false,
               "spanNulls": false,
               "stacking": {
                 "group": "A",
@@ -802,13 +836,12 @@
                 "mode": "off"
               }
             },
-            "mappings": [],
             "thresholds": {
               "mode": "absolute",
               "steps": [
                 {
                   "color": "green",
-                  "value": null
+                  "value": 0
                 },
                 {
                   "color": "red",
@@ -816,8 +849,7 @@
                 }
               ]
             }
-          },
-          "overrides": []
+          }
         },
         "gridPos": {
           "h": 8,
@@ -827,18 +859,25 @@
         },
         "id": 4,
         "options": {
+          "annotations": {
+            "clustering": -1,
+            "multiLane": false
+          },
           "legend": {
             "calcs": [],
             "displayMode": "list",
+            "enableFacetedFilter": false,
+            "overflow": "ellipsis",
             "placement": "bottom",
             "showLegend": true
           },
           "tooltip": {
+            "hideZeros": false,
             "mode": "single",
             "sort": "none"
           }
         },
-        "pluginVersion": "11.4.0",
+        "pluginVersion": "13.1.1",
         "targets": [
           {
             "alias": "tcp established mean per minute",
@@ -896,7 +935,6 @@
           "type": "influxdb",
           "uid": "P9B81C0353945995B"
         },
-        "description": "",
         "fieldConfig": {
           "defaults": {
             "color": {
@@ -926,6 +964,7 @@
                 "type": "linear"
               },
               "showPoints": "auto",
+              "showValues": false,
               "spanNulls": false,
               "stacking": {
                 "group": "A",
@@ -935,13 +974,12 @@
                 "mode": "off"
               }
             },
-            "mappings": [],
             "thresholds": {
               "mode": "absolute",
               "steps": [
                 {
                   "color": "green",
-                  "value": null
+                  "value": 0
                 },
                 {
                   "color": "red",
@@ -950,8 +988,7 @@
               ]
             },
             "unit": "reqps"
-          },
-          "overrides": []
+          }
         },
         "gridPos": {
           "h": 8,
@@ -961,23 +998,30 @@
         },
         "id": 7,
         "options": {
+          "annotations": {
+            "clustering": -1,
+            "multiLane": false
+          },
           "legend": {
             "calcs": [
               "mean",
               "max"
             ],
             "displayMode": "table",
+            "enableFacetedFilter": false,
+            "overflow": "ellipsis",
             "placement": "bottom",
             "showLegend": true,
             "sortBy": "Max",
             "sortDesc": true
           },
           "tooltip": {
+            "hideZeros": false,
             "mode": "multi",
             "sort": "desc"
           }
         },
-        "pluginVersion": "11.4.0",
+        "pluginVersion": "13.1.1",
         "targets": [
           {
             "datasource": {
@@ -1031,6 +1075,7 @@
                 "type": "linear"
               },
               "showPoints": "auto",
+              "showValues": false,
               "spanNulls": false,
               "stacking": {
                 "group": "A",
@@ -1040,13 +1085,12 @@
                 "mode": "off"
               }
             },
-            "mappings": [],
             "thresholds": {
               "mode": "absolute",
               "steps": [
                 {
                   "color": "green",
-                  "value": null
+                  "value": 0
                 },
                 {
                   "color": "red",
@@ -1054,8 +1098,7 @@
                 }
               ]
             }
-          },
-          "overrides": []
+          }
         },
         "gridPos": {
           "h": 9,
@@ -1065,18 +1108,25 @@
         },
         "id": 2,
         "options": {
+          "annotations": {
+            "clustering": -1,
+            "multiLane": false
+          },
           "legend": {
             "calcs": [],
             "displayMode": "list",
+            "enableFacetedFilter": false,
+            "overflow": "ellipsis",
             "placement": "bottom",
             "showLegend": true
           },
           "tooltip": {
+            "hideZeros": false,
             "mode": "single",
             "sort": "none"
           }
         },
-        "pluginVersion": "11.4.0",
+        "pluginVersion": "13.1.1",
         "targets": [
           {
             "alias": "service requests per 10 sec",
@@ -1092,7 +1142,6 @@
                 "type": "time"
               }
             ],
-            "hide": false,
             "measurement": "traefik",
             "orderByTime": "ASC",
             "policy": "default",
@@ -1128,11 +1177,12 @@
       }
     ],
     "preload": false,
-    "schemaVersion": 40,
-    "tags": [],
+    "refresh": "",
+    "schemaVersion": 42,
     "templating": {
       "list": [
         {
+          "allowCustomValue": true,
           "current": {
             "text": "traefik.flyingrabb.it",
             "value": "traefik.flyingrabb.it"
@@ -1142,18 +1192,23 @@
             "uid": "P9B81C0353945995B"
           },
           "definition": "SHOW TAG VALUES FROM \"traefik\" WITH KEY = \"host\"",
+          "hide": 0,
           "includeAll": false,
           "label": "Traefik Hosts",
+          "multi": false,
           "name": "host",
           "options": [],
           "query": "SHOW TAG VALUES FROM \"traefik\" WITH KEY = \"host\"",
           "refresh": 1,
           "regex": "",
+          "regexApplyTo": "value",
+          "skipUrlSync": false,
+          "sort": 0,
           "type": "query"
         },
         {
+          "allowCustomValue": true,
           "current": {
-            "isNone": true,
             "text": "None",
             "value": ""
           },
@@ -1162,12 +1217,17 @@
             "uid": "P9B81C0353945995B"
           },
           "definition": "SHOW TAG FROM \"traefik.traefik_service_requests_total\"  WHERE (\"host\" =~ /^$host$/), \"service\"",
+          "hide": 0,
           "includeAll": false,
+          "multi": false,
           "name": "services",
           "options": [],
           "query": "SHOW TAG FROM \"traefik.traefik_service_requests_total\"  WHERE (\"host\" =~ /^$host$/), \"service\"",
           "refresh": 1,
           "regex": "",
+          "regexApplyTo": "value",
+          "skipUrlSync": false,
+          "sort": 0,
           "type": "query"
         }
       ]
@@ -1176,11 +1236,23 @@
       "from": "now-6h",
       "to": "now"
     },
-    "timepicker": {},
-    "timezone": "",
+    "timepicker": {
+      "refresh_intervals": [
+        "5s",
+        "10s",
+        "30s",
+        "1m",
+        "5m",
+        "15m",
+        "30m",
+        "1h",
+        "2h",
+        "1d"
+      ]
+    },
+    "timezone": "browser",
     "title": "Traefik",
     "uid": "l2U_DcASz",
-    "version": 33,
-    "weekStart": ""
+    "version": 35
   }
 }

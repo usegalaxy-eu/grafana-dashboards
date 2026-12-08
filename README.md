@@ -39,7 +39,6 @@ Storage |  | 6 | [Live](https://stats.galaxyproject.eu/d/uNbBNv04k) | [File](./S
 TIaaS | wip | 1 | [Live](https://stats.galaxyproject.eu/d/7hY6kQfiz) | [File](./TIaaS.json)
 Tomcat |  | 1 | [Live](https://stats.galaxyproject.eu/d/000000058) | [File](./Tomcat.json)
 Tool usage and over time stats |  | 11 | [Live](https://stats.galaxyproject.eu/d/deom6x41t4dtsf) | [File](./Tool%20usage%20and%20over%20time%20stats.json)
-Traefik |  | 33 | [Live](https://stats.galaxyproject.eu/d/l2U_DcASz) | [File](./Traefik.json)
 Traffic |  | 7 | [Live](https://stats.galaxyproject.eu/d/cdyrn1akn9pfkb) | [File](./Traffic.json)
 User Tool usage stats |  | 10 | [Live](https://stats.galaxyproject.eu/d/bfq6qq2jf3pq8e) | [File](./User%20Tool%20usage%20stats.json)
 Wendy's playground |  | 5 | [Live](https://stats.galaxyproject.eu/d/vdBNXqVIz) | [File](./Wendy's%20playground.json)
